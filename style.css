@@ -1,0 +1,127 @@
+/* Web version of the Classroom in a Book lesson template.
+   Values carried from ~/.claude/skills/typeset-lesson/ciab.typ:
+   accent, ink, gray-ink, box-bg, hairline; sans for headings and labels,
+   serif for body; red hanging numerals; 30pt body indent; framed figures. */
+:root{
+  --accent:#D93A2B; --ink:#231F20; --gray-ink:#6D6E71; --box-bg:#F5F4F1; --hairline:#C8C8C8;
+  --sans:"Avenir Next","Avenir",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Charter","Bitstream Charter","Iowan Old Style",Georgia,serif;
+  --indent:2.5rem;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:1.125rem/1.6 var(--serif)}
+main{max-width:42rem;margin:0 auto;padding:2.5rem 1.25rem 2rem}
+
+/* opener */
+.term{font:0.75rem/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gray-ink);margin:0 0 1.5rem}
+.kicker{font:1rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gray-ink);margin:0}
+.num{font:700 5.2rem/1 var(--sans);color:var(--accent);margin:.1rem 0 0}
+h1{font:700 2.4rem/1.15 var(--sans);color:var(--ink);margin:.2rem 0 .9rem}
+.rule{border:0;border-top:3px solid var(--accent);margin:0 0 1.4rem}
+
+/* headings */
+h2{font:700 1.5rem/1.25 var(--sans);color:var(--accent);margin:2.6rem 0 .7rem}
+h3{font:600 1.2rem/1.3 var(--sans);color:var(--ink);margin:1.7rem 0 .4rem}
+
+/* body */
+p{margin:.65rem 0}
+ul{margin:.5rem 0 .9rem;padding-left:calc(var(--indent) + .9rem)}
+li{margin:.3rem 0}
+li::marker{color:var(--accent);font-size:.8em}
+a{color:var(--accent);text-underline-offset:.15em}
+a:hover{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{font:0.9rem/1.4 var(--sans);margin:0 0 1.5rem}
+
+/* verbatim quote: bordered memo box, italic, no red label */
+blockquote{margin:0 0 1.5rem var(--indent);padding:.9rem 1.1rem;border:1px solid var(--hairline);border-radius:3px;font-style:italic;font-size:1.05rem}
+blockquote p{margin:0}
+blockquote footer{margin-top:.6rem;font:0.85rem/1.4 var(--sans);font-style:normal;color:var(--gray-ink)}
+
+/* figure: hairline frame, sans caption */
+figure{margin:1.4rem 0 1.4rem var(--indent)}
+img{max-width:100%;height:auto;display:block;border:1px solid var(--hairline);border-radius:2px}
+figcaption{font:0.85rem/1.4 var(--sans);color:var(--gray-ink);margin-top:.35rem}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:0 2rem}
+.todo{color:var(--accent);font-family:var(--sans);font-weight:700}
+
+/* contents list on the front page: red hanging numerals, like lesson steps */
+ol.weeks{list-style:none;padding:0;margin:.6rem 0 1rem}
+ol.weeks li{display:grid;grid-template-columns:var(--indent) 1fr;margin:0;padding:.7rem 0;border-top:1px solid var(--hairline)}
+ol.weeks li:last-child{border-bottom:1px solid var(--hairline)}
+ol.weeks .n{font:700 1.125rem/1.6 var(--sans);color:var(--accent)}
+ol.weeks a{color:var(--ink);text-decoration:none;font:600 1.1rem/1.5 var(--sans)}
+ol.weeks a:hover{color:var(--accent)}
+ol.weeks .sub{display:block;font:1rem/1.5 var(--serif);color:var(--gray-ink)}
+
+/* running footer */
+.foot{max-width:42rem;margin:3rem auto 0;padding:.5rem 1.25rem 3rem;font:0.75rem/1.4 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--gray-ink)}
+.foot div{border-top:1px solid var(--hairline);padding-top:.5rem}
+
+/* ---- additions for the ART 247 week pages (build_art247_site.py) ---- */
+.meets{font:600 1rem/1.4 var(--sans);color:var(--gray-ink);margin:0 0 1.6rem}
+/* numbered items: red hanging numerals, as the lesson steps in ciab.typ */
+ol.steps{list-style:none;counter-reset:step;padding:0;margin:.6rem 0 1rem}
+ol.steps>li{counter-increment:step;position:relative;padding-left:var(--indent);margin:.7rem 0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:0;font:700 1.125rem/1.6 var(--sans);color:var(--accent)}
+ol.steps .more{display:block;margin-top:.15rem}
+ol.steps ul{padding-left:1.2rem;margin:.3rem 0 .2rem}
+/* tables: hairline rules, sans header */
+table{border-collapse:collapse;width:100%;margin:.8rem 0 1.2rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--hairline)}
+th{font:700 .8rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gray-ink);border-bottom:1px solid var(--ink)}
+td:last-child,th:last-child{padding-right:0;white-space:nowrap}
+/* the bullets under "You may:" get a green check, under "You may not:" a red cross;
+   the two differ by shape as well as color */
+ul.may,ul.maynot{list-style:none;padding-left:var(--indent)}
+ul.may>li,ul.maynot>li{position:relative;padding-left:1.7rem}
+ul.may>li::before,ul.maynot>li::before{position:absolute;left:0;top:0;font:700 1rem/1.8 var(--sans)}
+ul.may>li::before{content:"\2713";content:"\2713" / "";color:#2E7D4F}
+ul.maynot>li::before{content:"\2715";content:"\2715" / "";color:var(--accent)}
+/* ---- the slide deck's organization, in the lesson look ----
+   a lesson page has three parts: opening prose, the videos three across,
+   then one row per section with its label at the left on a wide screen */
+main.lesson{max-width:56rem}
+.foot.wide{max-width:56rem}
+.prose{max-width:42rem}
+section.videos{margin-top:2.4rem}
+ol.videos{list-style:none;counter-reset:vid;padding:0;margin:1.1rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.4rem 1.8rem}
+ol.videos>li{counter-increment:vid;margin:0;border-top:1px solid var(--ink);font-size:1rem;line-height:1.5}
+ol.videos>li::before{content:counter(vid,decimal-leading-zero);display:block;width:max-content;font:700 3.6rem/1.15 var(--sans);color:var(--accent);border-bottom:4px solid var(--accent);margin-bottom:.7rem}
+ol.videos strong a{font:700 1.05rem/1.35 var(--sans)}
+ol.videos .more{display:block;margin-top:.35rem}
+.rows{margin-top:2.8rem;border-bottom:1px solid var(--hairline)}
+.row{border-top:1px solid var(--hairline);padding:1.2rem 0 1rem}
+.row>h2{font:700 .85rem/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem}
+.row>.body{max-width:42rem}
+.row>.body>:first-child{margin-top:0}
+.row>.body>:last-child{margin-bottom:.2rem}
+@media (min-width:52rem){
+  .row{display:grid;grid-template-columns:13rem 1fr;column-gap:2rem}
+  .row>h2{margin:.3rem 0 0}
+}
+/* the consequence line under the rules: the template's callout box (ciab.typ: box-bg fill,
+   accent stroke at the left), without its label, which the .md does not carry */
+p.callout{background:var(--box-bg);border-left:3px solid var(--accent);border-radius:0 3px 3px 0;padding:.7rem 1rem;margin:1.1rem 0 .4rem;font:1rem/1.5 var(--sans)}
+/* example sentences: the gray box */
+ul.examples{list-style:none;background:var(--box-bg);border-radius:3px;padding:.8rem 1.1rem;margin:.8rem 0;font-style:italic;font-size:1.05rem}
+/* grading rows that end in 100% or 0% */
+th,td{padding-left:.6rem}
+tr.full td{background:#EAF3EC}
+tr.zero td{background:#F9E9E6}
+/* headings break into lines of even length, so none ends on one short word */
+h1,h2,h3{text-wrap:balance}
+/* running text: the browser avoids ending a paragraph on one short word */
+p,li,td{text-wrap:pretty}
+/* video titles break into even lines, like the headings; their descriptions stay as running text */
+ol.videos>li{text-wrap:balance}
+ol.videos .more{text-wrap:pretty}
+/* the last table column keeps the same space on its right as on its left */
+td:last-child,th:last-child{padding-right:.6rem}
+/* a video's thumbnail sits at the top of its card, above the numeral and the title */
+ol.videos>li{display:flex;flex-direction:column}
+ol.videos a.thumb{order:-1;display:block;margin:.9rem 0 .5rem}
+ol.videos a.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}
+/* a space that may not break: ties two words together without a wider gap */
+.nb{white-space:nowrap}
